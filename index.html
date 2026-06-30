@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agrilens Global Agronomy Intelligence Suite</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="suite-wrapper">
+        
+        <header class="suite-header">
+            <h1>Agrilens Global Agronomy Intelligence Suite</h1>
+        </header>
+
+        <main class="suite-grid">
+            
+            <aside class="control-sidebar">
+                <div class="sidebar-block">
+                    <h3>Commodity Selector</h3>
+                    <nav class="crop-navigation-list">
+                        <button class="crop-tab active" data-crop="Maize">Maize</button>
+                        <button class="crop-tab" data-crop="Cocoa">Cocoa</button>
+                        <button class="crop-tab" data-crop="Pineapple">Pineapple</button>
+                        <button class="crop-tab" data-crop="Mango">Mango</button>
+                        <button class="crop-tab" data-crop="Coconut">Coconut</button>
+                    </nav>
+                </div>
+
+                <div class="sidebar-block">
+                    <h3>Temporal Dimension</h3>
+                    <div class="field-element">
+                        <label for="timeFrameSelect">Reporting Timeline</label>
+                        <select id="timeFrameSelect">
+                            <option value="2024">2024 (Current Estimate)</option>
+                            <option value="2014">2014 Interval</option>
+                            <option value="2004">2004 Interval</option>
+                            <option value="1994">1994 Benchmark</option>
+                            <option value="1990">1990 (Historical Origin)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="rawCsvDownloadBtn" class="download-trigger-btn">
+                    📥 Download Raw CSV Data
+                </button>
+            </aside>
+
+            <div class="telemetry-dashboard-hub">
+                
+                <section class="panel-card row-layout-context">
+                    <div class="context-item">
+                        <span class="meta-label">Primary Crop Context</span>
+                        <div class="meta-value-highlight" id="cropTitleContext">Maize (Corn)</div>
+                    </div>
+                    <div class="context-item">
+                        <span class="meta-label">Global Yield Volume (Tonnes)</span>
+                        <div class="meta-value-highlight" id="globalYieldValue">1.24 Billion</div>
+                    </div>
+                    <div class="context-item">
+                        <span class="meta-label">Top Regional Producer</span>
+                        <div class="meta-value-highlight" id="topProducerValue">USA</div>
+                    </div>
+                    <div class="context-item">
+                        <span class="meta-label">Data Engine Feed Source</span>
+                        <div class="meta-value-highlight"><a href="https://www.fao.org/faostat/en/#data/QCL" target="_blank" rel="noopener" style="color:inherit; text-decoration:none;">UN FAOSTAT ↗</a></div>
+                    </div>
+                </section>
+
+                <section class="panel-card dynamic-map-block">
+                    <h3>Geospatial Distribution Map (Top Production Nations)</h3>
+                    <div id="leafletMapWidget"></div>
+                </section>
+
+                <div class="data-charts-split-row">
+                    
+                    <section class="panel-card chart-card">
+                        <h3>Top 5 Global Producer Quantities</h3>
+                        <div class="bar-chart-visualization-container" id="topProducersChart">
+                            </div>
+                    </section>
+
+                    <section class="panel-card chart-card">
+                        <h3>Historical Production Vectors</h3>
+                        <div class="bar-chart-visualization-container" id="historicalVectorsChart">
+                            </div>
+                    </section>
+
+                </div>
+
+                <section class="panel-card methodology-footer-block">
+                    <h2>Data Integrity, Methodology & Source Information</h2>
+                    <hr class="divider-line">
+                    <div class="methodology-text-content">
+                        <h4>Pipeline Architecture</h4>
+                        <p>This business intelligence dashboard tracks global macro-agricultural output vectors. The backend pipeline normalizes open-access structural registers compiled directly by the <a href="https://www.fao.org/faostat/en/#data/QCL" target="_blank" rel="noopener">Food and Agriculture Organization Corporate Statistical Database (FAOSTAT)</a> of the United Nations. Cross-sectional metrics are systematically structured through integrated mirror datasets compiled via Our World in Data.</p>
+                        
+                        <h4>Metric Standardization</h4>
+                        <p>All global annual yield aggregates are mathematically calculated and indexed in metric tonnes. Geospatial plots indicate geographic production centers with telemetry popups reflecting real-time localized macroeconomic performance. Data downloads provide downstream analysts with unfiltered access to full raw temporal series matrices for statistical forecasting.</p>
+                    </div>
+                </section>
+
+            </div>
+
+        </main>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
